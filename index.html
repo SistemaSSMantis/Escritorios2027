@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agência Mantis | Mantis Legal — Apresentação Executiva 2027</title>
+
+  <!-- Google Fonts: Cinzel, Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            void: '#050505',
+            obsidian: '#0A0A0A',
+            graphite: '#141414',
+            graphiteLight: '#1A1A1A',
+            hairline: '#262626',
+            gold: {
+              DEFAULT: '#D4AF37',
+              soft: '#C8A951',
+            },
+            ivory: '#F5F5F5',
+            ash: '#A3A3A3',
+          },
+          fontFamily: {
+            display: ['"Cinzel"', '"Playfair Display"', 'Georgia', 'serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-subtle': '0 0 36px rgba(212, 175, 55, 0.12)',
+            'gold-focus': '0 0 24px rgba(212, 175, 55, 0.24)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background-color: #050505;
+      color: #F5F5F5;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Fundo executivo Premium Dark Minimalist */
+    .executive-bg {
+      background:
+        radial-gradient(circle at 14% 14%, rgba(212, 175, 55, 0.065) 0%, transparent 44%),
+        radial-gradient(circle at 86% 86%, rgba(200, 169, 81, 0.04) 0%, transparent 42%),
+        linear-gradient(180deg, #050505 0%, #0A0A0A 100%);
+    }
+
+    /* Superfícies grafite e ouro metálico */
+    .panel-dark {
+      background: rgba(20, 20, 20, 0.92);
+      border: 1px solid #262626;
+    }
+    .panel-gold {
+      background: linear-gradient(155deg, rgba(28, 24, 15, 0.94) 0%, rgba(20, 20, 20, 0.94) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+    }
+
+    /* Transição cinematográfica entre slides */
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(28px);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+    }
+    .slide.exit-left {
+      transform: translateX(-28px);
+    }
+
+    /* Drawer lateral do Modo Closer */
+    .closer-drawer {
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .closer-drawer.open {
+      transform: translateX(0);
+    }
+
+    /* Sliders customizados */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #262626;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #D4AF37;
+      border: 2px solid #050505;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
+      cursor: pointer;
+    }
+
+    /* Revelação suave (Slide 02 e Slide 05) */
+    .reveal-box {
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.5s ease, margin 0.35s ease;
+    }
+    .reveal-box.shown {
+      opacity: 1;
+      max-height: 460px;
+      transform: translateY(0);
+      margin-top: 1.5rem;
+    }
+
+    /* Expansão fluida dos formatos (Slide 09) */
+    .format-details {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, margin-top 0.32s ease;
+      margin-top: 0;
+    }
+    .plan-card.expanded .format-details {
+      max-height: 520px;
+      opacity: 1;
+      margin-top: 1.25rem;
+    }
+    .plan-card.expanded .format-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Ocultação controlada de investimento */
+    .price-masked {
+      filter: blur(7px);
+      opacity: 0.38;
+      user-select: none;
+      transition: filter 0.32s ease, opacity 0.32s ease;
+    }
+    .price-visible {
+      filter: blur(0);
+      opacity: 1;
+      user-select: auto;
+    }
+
+    /* Animação de entrada de itens na demonstração */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-slide { animation: fadeSlide 0.28s ease-out forwards; }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #262626; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+  </style>
+</head>
+<body class="executive-bg antialiased selection:bg-gold/30 selection:text-ivory">
+
+  <!-- Barra de progresso superior -->
+  <div class="fixed top-0 inset-x-0 z-40 h-[2px] bg-hairline">
+    <div id="progress-bar" class="h-full bg-gold transition-all duration-300" style="width: 10%;"></div>
+  </div>
+
+  <!-- Header Executivo -->
+  <header class="fixed top-[2px] inset-x-0 z-30 h-14 px-5 sm:px-8 border-b border-hairline/70 bg-void/90 backdrop-blur-md flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="font-display text-sm sm:text-base font-semibold tracking-[0.18em] text-ivory">
+        <span class="text-gold">MANTIS</span> LEGAL
+      </span>
+      <span class="hidden sm:inline-block h-3.5 w-px bg-hairline"></span>
+      <span class="hidden sm:inline-block text-[11px] uppercase tracking-[0.22em] text-ash">
+        Agência Mantis
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <div class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-graphite border border-hairline text-xs text-ash">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+        <span data-bind="firmName" class="text-ivory font-medium">Escritório Parceiro</span>
+      </div>
+
+      <!-- Tela Cheia (F) -->
+      <button id="btn-fullscreen" type="button" title="Tela Cheia (F)" class="p-2 rounded-full bg-graphite hover:bg-graphiteLight border border-hairline hover:border-gold/50 text-ash hover:text-gold transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M4 4l5 5m11-1V4h-4m4 0l-5 5M4 16v4h4m-4 0l5-5m11 5v-4m0 4h-4m4 0l-5-5" />
+        </svg>
+      </button>
+
+      <!-- Modo Closer (P) -->
+      <button id="btn-open-closer" type="button" title="Modo Closer (P)" class="p-2 rounded-full bg-graphite hover:bg-graphiteLight border border-hairline hover:border-gold/50 text-ash hover:text-gold transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       PALCO PRINCIPAL DOS 10 SLIDES
+  ========================================================== -->
+  <main class="fixed top-14 bottom-16 inset-x-0 overflow-hidden">
+
+    <!-- =======================================================
+         SLIDE 01 — CAPA (ELEGANTE E DIRETA)
+    ======================================================== -->
+    <section class="slide active flex flex-col justify-between px-6 sm:px-12 py-10" data-title="Capa">
+      <div class="flex-1 flex items-center justify-center">
+        <div class="max-w-4xl w-full text-center space-y-6">
+          <p class="text-[11px] font-semibold tracking-[0.32em] uppercase text-gold">
+            MANTIS LEGAL • 2027
+          </p>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.15] text-ivory tracking-wide">
+            O que um escritório de <span class="text-gold">2027</span> precisa ter.
+          </h1>
+
+          <p class="max-w-2xl mx-auto text-base sm:text-xl text-ash leading-relaxed font-light">
+            A estrutura automatizada do novo mercado jurídico.
+          </p>
+        </div>
+      </div>
+
+      <!-- Rodapé discreto da Capa -->
+      <div class="max-w-5xl w-full mx-auto pt-6 border-t border-hairline/70 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs tracking-[0.18em] uppercase text-ash">
+          Apresentação Executiva <span class="text-gold mx-2">|</span> <span class="text-ivory" data-bind="firmName">Escritório Parceiro</span>
+        </p>
+
+        <button id="btn-start" type="button" class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-gold/50 hover:bg-gold hover:text-void text-gold text-xs font-semibold tracking-wider uppercase transition-all">
+          <span>Iniciar Apresentação</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SLIDE 02 — RECONHECIMENTO & PERGUNTA ESTRATÉGICA
+    ======================================================== -->
+    <section class="slide flex items-center justify-center px-6 sm:px-12 py-8" data-title="Reconhecimento">
+      <div class="max-w-5xl w-full space-y-8">
+        <div class="text-center space-y-3">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Abertura Consultiva</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold text-ivory leading-tight">
+            Primeiramente, parabéns pelo trabalho consistente nas redes sociais.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="panel-dark rounded-2xl p-6 space-y-3">
+            <div class="w-9 h-9 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-ivory">Clareza na Comunicação</h3>
+            <p class="text-sm text-ash leading-relaxed">
+              Linguagem acessível e direta, que traduz temas jurídicos complexos sem criar barreiras para o público.
+            </p>
+          </div>
+
+          <div class="panel-dark rounded-2xl p-6 space-y-3">
+            <div class="w-9 h-9 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-ivory">Relevância dos Conteúdos</h3>
+            <p class="text-sm text-ash leading-relaxed">
+              Materiais informativos que posicionam o escritório com autoridade técnica e constância.
+            </p>
+          </div>
+
+          <div class="panel-dark rounded-2xl p-6 space-y-3">
+            <div class="w-9 h-9 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-ivory">Conexão com Dores Reais</h3>
+            <p class="text-sm text-ash leading-relaxed">
+              Pautas conectadas diretamente às situações reais vividas pelo cliente no dia a dia.
+            </p>
+          </div>
+        </div>
+
+        <div class="text-center pt-1">
+          <button id="btn-reveal-q2" type="button" class="inline-flex items-center gap-2 px-7 py-3 rounded-full panel-gold hover:bg-gold hover:text-void text-gold text-sm font-semibold transition-all">
+            <span>Abrir Pergunta Estratégica</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+
+          <div id="box-q2" class="reveal-box panel-gold rounded-2xl p-7 sm:p-9 shadow-gold-subtle max-w-4xl mx-auto">
+            <p class="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-gold leading-snug">
+              “Hoje, os Drs. estão satisfeitos com a quantidade de leads entrando no <span data-bind="crmName">CRM</span>?”
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SLIDE 03 — SIMULADOR DE ESCALA
+    ======================================================== -->
+    <section class="slide flex items-center justify-center px-6 sm:px-12 py-6" data-title="Simulador de Escala">
+      <div class="max-w-6xl w-full space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Projeção Operacional</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory mt-1">
+              Simulador de Escala
+            </h2>
+          </div>
+
+          <button id="btn-open-spin" type="button" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gold hover:bg-gold-soft text-void font-semibold text-xs sm:text-sm shadow-gold-focus transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+            </svg>
+            <span>Pergunta Surpresa</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Sliders -->
+          <div class="lg:col-span-7 panel-dark rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-7">
+            <div>
+              <div class="flex justify-between text-sm mb-2.5">
+                <label for="s-leads" class="text-ivory/90">Leads Mensais</label>
+                <span id="v-leads" class="font-semibold text-gold">100 leads</span>
+              </div>
+              <input id="s-leads" type="range" min="20" max="500" step="10" value="100" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-2.5">
+                <label for="s-conv" class="text-ivory/90">Taxa de Comparecimento / Qualificação (%)</label>
+                <span id="v-conv" class="font-semibold text-gold">15%</span>
+              </div>
+              <input id="s-conv" type="range" min="5" max="50" step="1" value="15" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-2.5">
+                <label for="s-ticket" class="text-ivory/90">Honorário Médio por Contrato (R$)</label>
+                <span id="v-ticket" class="font-semibold text-gold">R$ 3.500</span>
+              </div>
+              <input id="s-ticket" type="range" min="1500" max="20000" step="250" value="3500" />
+            </div>
+          </div>
+
+          <!-- Painel de Resultados -->
+          <div class="lg:col-span-5 panel-gold rounded-2xl p-6 sm:p-8 shadow-gold-subtle flex flex-col justify-between space-y-6">
+            <div class="border-b border-gold/25 pb-5">
+              <p class="text-[11px] uppercase tracking-widest text-ash">Contratos Estimados / Mês</p>
+              <p id="r-contracts" class="font-serif text-4xl font-semibold text-ivory mt-1">15 contratos</p>
+            </div>
+
+            <div class="space-y-4">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Receita Estimada Mensal</p>
+                <p id="r-monthly" class="font-serif text-4xl sm:text-5xl font-bold text-gold mt-1">R$ 52.500</p>
+              </div>
+
+              <div class="pt-4 border-t border-gold/20">
+                <p class="text-xs uppercase tracking-[0.2em] text-ash">Receita Estimada Anual</p>
+                <p id="r-annual" class="font-serif text-2xl sm:text-3xl font-semibold text-ivory mt-1">R$ 630.000</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SLIDE 04 — PROVA SOCIAL (CASO REAL NA PRÁTICA)
+    ======================================================== -->
+    <section class="slide flex items-center justify-center px-6 sm:px-12 py-6" data-title="Prova Social">
+      <div class="max-w-6xl w-full space-y-7">
+        <div class="space-y-2.5 max-w-4xl">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold">
+            PROVA SOCIAL • CASO REAL NA PRÁTICA
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory leading-tight">
+            Esse advogado aumentou seu número de contratos em <span class="text-gold">40%</span> utilizando estratégia e as ferramentas certas.
+          </h2>
+          <p class="text-sm sm:text-base text-ash">
+            Mostrando na prática como funciona o CRM do Dr.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Coluna Esquerda: Destaque +40% e 3 indicadores -->
+          <div class="lg:col-span-6 panel-gold rounded-2xl p-7 sm:p-8 shadow-gold-subtle flex flex-col justify-between space-y-6">
+            <div>
+              <span class="font-display text-6xl sm:text-7xl font-bold text-gold tracking-tight leading-none">+40%</span>
+              <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-ivory/90 mt-3 font-medium">
+                Aumento real em contratos fechados
+              </p>
+            </div>
+
+            <div class="space-y-3.5 pt-5 border-t border-gold/25">
+              <div class="flex items-start gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span>
+                <p class="text-sm text-ivory/90">Triagem automatizada 24/7 sem tempo de espera no primeiro contato.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span>
+                <p class="text-sm text-ivory/90">Funil visual organizado por etapa com histórico completo de cada lead.</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span>
+                <p class="text-sm text-ivory/90">Follow-up estruturado sem perda de oportunidades no WhatsApp.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Cartão Executivo de Acesso ao Kommo CRM -->
+          <div class="lg:col-span-6 panel-dark rounded-2xl p-7 sm:p-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div class="w-10 h-10 rounded-xl bg-gold/10 border border-gold/35 flex items-center justify-center text-gold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </div>
+
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold">Ambiente Real</p>
+                <h3 class="font-serif text-2xl sm:text-3xl text-ivory mt-1">
+                  Demonstração ao Vivo no Kommo CRM
+                </h3>
+              </div>
+
+              <p class="text-sm text-ash leading-relaxed">
+                Vamos abrir o funil na prática para visualizar a entrada dos leads, a movimentação automática entre as etapas e a organização da rotina comercial do escritório.
+              </p>
+            </div>
+
+            <div class="space-y-3 pt-4 border-t border-hairline">
+              <a id="btn-open-kommo" href="https://www.kommo.com/br/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-full bg-gold hover:bg-gold-soft text-void font-semibold text-sm shadow-gold-focus transition-all">
+                <span>Acessar CRM na Prática (Kommo)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+
+              <div class="flex items-center justify-between text-[11px] text-ash px-1">
+                <span class="truncate max-w-[75%]" id="kommo-url-preview">https://www.kommo.com/br/</span>
+                <button type="button" id="btn-edit-kommo-inline" class="text-gold hover:underline shrink-0">
+                  Editar link
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SLIDE 05 — GARGALO OPERACIONAL & ARQUITETURA MANTIS
+    ======================================================== -->
+    <section class="slide flex items-center justify-center px-6 sm:px-12 py-6" data-title="Gargalo Operacional">
+      <div class="max-w-6xl w-full space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Diagnóstico Consultivo</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory mt-1">
+              Gargalo Operacional
+            </h2>
+          </div>
+          <p class="text-xs text-ash">Clique em cada bloco para marcar como explorado na conversa.</p>
+        </div>
+
+        <!-- 4 Blocos Interativos de Perguntas -->
+        <div id="gargalo-questions" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <button type="button" data-qidx="0" class="gargalo-q panel-dark hover:border-gold/40 text-left rounded-2xl p-5 sm:p-6 transition-all flex items-start justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <span class="q-num font-display text-lg text-gold font-semibold">01</span>
+              <span class="q-text font-serif text-lg sm:text-xl text-ivory leading-snug">
+                Conteúdo gera atenção, mas você vende para quem curte os conteúdos?
+              </span>
+            </div>
+            <span class="q-badge hidden shrink-0 text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-gold/15 text-gold border border-gold/30">
+              Explorado
+            </span>
+          </button>
+
+          <button type="button" data-qidx="1" class="gargalo-q panel-dark hover:border-gold/40 text-left rounded-2xl p-5 sm:p-6 transition-all flex items-start justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <span class="q-num font-display text-lg text-gold font-semibold">02</span>
+              <span class="q-text font-serif text-lg sm:text-xl text-ivory leading-snug">
+                Quanto tempo em média você investe em atendimento no WhatsApp?
+              </span>
+            </div>
+            <span class="q-badge hidden shrink-0 text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-gold/15 text-gold border border-gold/30">
+              Explorado
+            </span>
+          </button>
+
+          <button type="button" data-qidx="2" class="gargalo-q panel-dark hover:border-gold/40 text-left rounded-2xl p-5 sm:p-6 transition-all flex items-start justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <span class="q-num font-display text-lg text-gold font-semibold">03</span>
+              <span class="q-text font-serif text-lg sm:text-xl text-ivory leading-snug">
+                Você já utilizou CRM antes?
+              </span>
+            </div>
+            <span class="q-badge hidden shrink-0 text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-gold/15 text-gold border border-gold/30">
+              Explorado
+            </span>
+          </button>
+
+          <button type="button" data-qidx="3" class="gargalo-q panel-dark hover:border-gold/40 text-left rounded-2xl p-5 sm:p-6 transition-all flex items-start justify-between gap-4">
+            <div class="flex items-start gap-4">
+              <span class="q-num font-display text-lg text-gold font-semibold">04</span>
+              <span class="q-text font-serif text-lg sm:text-xl text-ivory leading-snug">
+                Quantos contratos você fecha no mês?
+              </span>
+            </div>
+            <span class="q-badge hidden shrink-0 text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-gold/15 text-gold border border-gold/30">
+              Explorado
+            </span>
+          </button>
+        </div>
+
+        <!-- Bloco Expansível: Arquitetura Mantis — O que mudamos -->
+        <div class="pt-1">
+          <button id="btn-toggle-arch" type="button" class="w-full panel-gold rounded-2xl px-6 py-4 flex items-center justify-between text-left hover:shadow-gold-subtle transition-all">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.22em] text-gold font-semibold">Transição Estrutural</p>
+              <h3 class="font-serif text-xl sm:text-2xl text-ivory">Arquitetura Mantis — O que mudamos</h3>
+            </div>
+            <svg id="arch-chevron" class="w-5 h-5 text-gold transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+
+          <div id="arch-box" class="reveal-box">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="panel-dark rounded-2xl p-5 border-gold/25 space-y-2">
+                <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">01 • Captação Direcionada</span>
+                <p class="text-sm text-ivory font-medium">Atenção convertida em demanda</p>
+                <p class="text-xs text-ash leading-relaxed">Estrutura de aquisição que conduz o público qualificado direto para o atendimento.</p>
+              </div>
+              <div class="panel-dark rounded-2xl p-5 border-gold/25 space-y-2">
+                <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">02 • Triagem via IA</span>
+                <p class="text-sm text-ivory font-medium">Recepção 24/7 sem gargalo humano</p>
+                <p class="text-xs text-ash leading-relaxed">Transcrição de áudios e coleta documental inicial de forma neutra e organizada.</p>
+              </div>
+              <div class="panel-dark rounded-2xl p-5 border-gold/25 space-y-2">
+                <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">03 • Agendamento Automático</span>
+                <p class="text-sm text-ivory font-medium">Agenda integrada ao advogado</p>
+                <p class="text-xs text-ash leading-relaxed">Oferta de horários reais e confirmação automática com lembretes pré-reunião.</p>
+              </div>
+              <div class="panel-dark rounded-2xl p-5 border-gold/25 space-y-2">
+                <span class="text-[10px] uppercase tracking-widest text-gold font-semibold">04 • CRM Organizado</span>
+                <p class="text-sm text-ivory font-medium">Engrenagem previsível de vendas</p>
+                <p class="text-xs text-ash leading-relaxed">Cada etapa registrada no funil com visibilidade completa de conversão.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SLIDE 06 — METODOLOGIA DE IMPLEMENTAÇÃO (TRILHA FLUIDA)
+    ======================================================== -->
+    <section class="slide flex items-center justify-center px-6 sm:px-12 py-6" data-title="Metodologia">
+      <div class="max-w-6xl w-full space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Fluxo Contínuo</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory mt-1">
+              Metodologia de Implementação
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="m-prev" type="button" class="px-4 py-2 rounded-full panel-dark hover:border-gold/50 text-xs text-ash hover:text-ivory transition-colors">
+              Etapa Anterior
+            </button>
+            <button id="m-next" type="button" class="px-5 py-2 rounded-full bg-gold hover:bg-gold-soft text-void text-xs font-semibold transition-colors">
+              Próxima Etapa
+            </button>
+          </div>
+        </div>
+
+        <!-- Trilha Horizontal Contínua com Barra de Progresso Dourada -->
+        <div class="relative pt-4 pb-2 overflow-x-auto">
+          <div class="min-w-[760px] relative px-4">
+            <div class="absolute top-9 left-8 right-8 h-[2px] bg-hairline"></div>
+            <div id="method-track-fill" class="absolute top-9 left-8 h-[2px] bg-gold transition-all duration-500" style="width: 0%;"></div>
+            <div id="method-nodes" class="relative z-10 grid grid-cols-9 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Card de Foco da Etapa Atual -->
+        <div class="panel-gold rounded-3xl p-7 sm:p-9 shadow-gold-subtle flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <span id="method-focus-num" class="text-xs font-display tracking-[0.25em] text-gold uppercase">ETAPA 01 DE 09</span>
+            <h3 id="method-focus-title" class="font-serif text-2xl sm:text-3xl text-ivory leading-snug">
+              Auditoria para identificar o gargalo e coletar informações (reunião de alinhamento)
+            </h3>
+          </div>
+
+          <div class="shrink-0 flex items-center gap-3 px-5 py-3 rounded-2xl bg-void/70 border border-gold/35">
+            <svg class="w-5 h-5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+            </svg>
+            <span class="font-display text-xs sm:text-sm tracking-wider text-gold uppercase">
+              Repetir Ciclo de Vendas
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SLIDE 07 — OPERAÇÃO EM SINCRONIA (DEMONSTRAÇÃO PRÁTICA)
+    ======================================================== -->
+    <section class="slide flex items-center justify-center px-5 sm:px-10 py-4" data-title="Operação em Sincronia">
+      <div class="max-w-7xl w-full space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Demonstração Prática</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ivory">
+              Operação em Sincronia: WhatsApp + Agenda + <span data-bind="crmName">CRM</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="sync-next" type="button" class="px-4 py-2 rounded-full bg-gold hover:bg-gold-soft text-void text-xs font-semibold transition-colors">
+              Próximo Passo (<span id="sync-counter">0</span>/5)
+            </button>
+            <button id="sync-auto" type="button" class="px-4 py-2 rounded-full panel-gold hover:bg-gold hover:text-void text-gold text-xs font-semibold transition-colors">
+              Reproduzir Automático
+            </button>
+            <button id="sync-reset" type="button" class="px-3.5 py-2 rounded-full panel-dark hover:border-white/25 text-xs text-ash hover:text-ivory transition-colors">
+              Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- Painel 1: WhatsApp Agente Mantis -->
+          <div class="lg:col-span-5 panel-dark rounded-2xl overflow-hidden flex flex-col h-[370px] sm:h-[400px]">
+            <div class="px-4 py-3 bg-graphiteLight border-b border-hairline flex items-center justify-between shrink-0">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-ivory">WhatsApp — Agente Mantis</p>
+                  <p class="text-[10px] text-gold">Triagem Neutra • Conformidade OAB</p>
+                </div>
+              </div>
+              <span class="text-[10px] uppercase tracking-wider text-ash">Ao Vivo</span>
+            </div>
+
+            <div id="sync-wa-feed" class="flex-1 p-3.5 space-y-2.5 overflow-y-auto bg-obsidian text-xs">
+              <div class="h-full flex items-center justify-center text-center text-ash text-xs px-6">
+                Clique em "Próximo Passo" ou "Reproduzir Automático" para visualizar a sincronia entre WhatsApp, Agenda e CRM.
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Agenda + CRM Kanban -->
+          <div class="lg:col-span-7 flex flex-col gap-4 h-[370px] sm:h-[400px]">
+            <!-- Painel 2: Agenda do Advogado -->
+            <div class="panel-dark rounded-2xl p-4 flex-1 flex flex-col justify-between">
+              <div class="flex items-center justify-between border-b border-hairline pb-2.5">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-ivory">
+                  Agenda do <span class="text-gold" data-bind="lawyerName">Dr. João</span> — Hoje
+                </h3>
+                <span id="agenda-status-badge" class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/5 text-ash">Aguardando consulta</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2.5 text-xs">
+                <div class="p-2.5 rounded-xl bg-obsidian border border-hairline">
+                  <span class="font-mono text-[11px] text-ash">09:30</span>
+                  <p class="font-medium text-ivory mt-0.5">Audiência</p>
+                  <p class="text-[10px] text-ash">Ocupado</p>
+                </div>
+
+                <div id="slot-1400" class="p-2.5 rounded-xl bg-obsidian border border-dashed border-hairline transition-all duration-300">
+                  <span class="font-mono text-[11px] text-ash">14:00</span>
+                  <p id="slot-1400-title" class="font-medium text-ash mt-0.5">Horário Livre</p>
+                  <p id="slot-1400-sub" class="text-[10px] text-ash/70">Disponível</p>
+                </div>
+
+                <div id="slot-1630" class="p-2.5 rounded-xl bg-obsidian border border-dashed border-hairline transition-all duration-300">
+                  <span class="font-mono text-[11px] text-ash">16:30</span>
+                  <p id="slot-1630-title" class="font-medium text-ash mt-0.5">Horário Livre</p>
+                  <p id="slot-1630-sub" class="text-[10px] text-ash/70">Disponível</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Painel 3: CRM Kanban (4 Colunas) -->
+            <div class="panel-dark rounded-2xl p-4 flex-[1.25] flex flex-col justify-between">
+              <div class="flex items-center justify-between border-b border-hairline pb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-ivory">
+                  <span data-bind="crmName">CRM</span> — Funil Kanban
+                </span>
+                <span class="text-[10px] text-gold uppercase tracking-wider">Sincronizado</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2.5 flex-1">
+                <div class="rounded-xl bg-obsidian border border-hairline p-2 flex flex-col">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-ash pb-1.5 border-b border-hairline">Novo Lead</span>
+                  <div id="crm-col-0" class="pt-2 flex-1"></div>
+                </div>
+                <div class="rounded-xl bg-obsidian border border-hairline p-2 flex flex-col">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-ash pb-1.5 border-b border-hairline">Triagem IA</span>
+                  <div id="crm-col-1" class="pt-2 flex-1"></div>
+                </div>
+                <div class="rounded-xl bg-obsidian border border-hairline p-2 flex flex-col">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-ash pb-1.5 border-b border-hairline">Documentação Validada</span>
+                  <div id="crm-col-2" class="pt-2 flex-1"></div>
+                </div>
+                <div class="rounded-xl bg-obsidian border border-hairline p-2 flex flex-col">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-gold pb-1.5 border-b border-gold/30">Reunião Agendada</span>
+                  <div id="crm-col-3" class="pt-2 flex-1"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Frase fixa na base -->
+        <div class="panel-gold rounded-xl px-5 py-3 text-center">
+          <p class="font-serif text-xs sm:text-sm text-ivory leading-relaxed">
+            “Tudo isso acontece no WhatsApp e no CRM. O agente marca na agenda do <strong class="text-gold" data-bind="lawyerName">Dr. João</strong>, o CRM mostra em qual etapa ele está — e o <strong class="text-gold" data-bind="lawyerName">Dr. João</strong> só precisa se preocupar em atender o cliente.”
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SLIDE 08 — SEGURANÇA OPERACIONAL & CONFORMIDADE
+    ======================================================== -->
+    <section class="slide flex items-center justify-center px-6 sm:px-12 py-8" data-title="Segurança Operacional">
+      <div class="max-w-6xl w-full space-y-8">
+        <div class="text-center space-y-2">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Governança Jurídica</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory">
+            Segurança Operacional &amp; Conformidade
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="panel-gold rounded-2xl p-6 space-y-3.5">
+            <div class="w-9 h-9 rounded-xl bg-gold/10 border border-gold/35 flex items-center justify-center text-gold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-ivory">Conformidade Total com a OAB</h3>
+            <p class="text-xs sm:text-sm text-ash leading-relaxed">
+              Triagem estritamente neutra e administrativa, sem consultoria jurídica automatizada ou parecer prévio.
+            </p>
+          </div>
+
+          <div class="panel-dark rounded-2xl p-6 space-y-3.5">
+            <div class="w-9 h-9 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-ivory">Acompanhamento e Testes</h3>
+            <p class="text-xs sm:text-sm text-ash leading-relaxed">
+              Validação diária durante a entrada em operação e ajustes contínuos de desempenho junto à equipe.
+            </p>
+          </div>
+
+          <div class="panel-dark rounded-2xl p-6 space-y-3.5">
+            <div class="w-9 h-9 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-ivory">Propriedade Integral dos Dados</h3>
+            <p class="text-xs sm:text-sm text-ash leading-relaxed">
+              Toda a base de contatos, áudios e documentos pertence exclusivamente ao escritório dentro do <span data-bind="crmName">CRM</span>.
+            </p>
+          </div>
+
+          <div class="panel-dark rounded-2xl p-6 space-y-3.5">
+            <div class="w-9 h-9 rounded-xl bg-gold/10 border border-gold/30 flex items-center justify-center text-gold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl text-ivory">Garantia Condicional</h3>
+            <p class="text-xs sm:text-sm text-ash leading-relaxed">
+              Compromisso técnico sobre a implementação e o funcionamento exato da arquitetura conforme demonstrado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SLIDE 09 — FORMATOS DE IMPLEMENTAÇÃO E INVESTIMENTOS
+    ======================================================== -->
+    <section class="slide flex items-center justify-center px-6 sm:px-12 py-6" data-title="Formatos & Investimentos">
+      <div class="max-w-6xl w-full space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Formatos de Entrega</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory mt-0.5">
+              Formatos de Implementação e Investimentos
+            </h2>
+          </div>
+
+          <button id="btn-reveal-all" type="button" class="px-5 py-2.5 rounded-full panel-gold hover:bg-gold hover:text-void text-gold text-xs sm:text-sm font-semibold transition-all">
+            Revelar Investimentos
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <!-- Formato 1 -->
+          <div class="plan-card panel-dark rounded-2xl p-6 cursor-pointer transition-all hover:border-gold/40">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Formato 01</span>
+                <h3 class="font-serif text-2xl text-ivory mt-1 leading-snug">Para quem precisa organizar a casa</h3>
+                <p class="text-[11px] text-ash mt-2">Clique para ver a mudança ofertada</p>
+              </div>
+              <svg class="format-chevron w-5 h-5 text-gold shrink-0 mt-1 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </div>
+
+            <div class="format-details border-t border-hairline pt-4 space-y-4">
+              <ul class="space-y-2.5 text-xs sm:text-sm text-ivory/90 leading-relaxed">
+                <li class="flex items-start gap-2.5"><span class="text-gold">•</span><span>Auditoria e ajustes estruturais</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-gold">•</span><span>Produção de ferramentas: chatbots Mantis, Google Meu Negócio, site, perfil do Instagram e WhatsApp da empresa</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-gold">•</span><span>Implementação básica de CRM</span></li>
+              </ul>
+
+              <div class="pt-4 border-t border-hairline">
+                <div class="price-box price-masked space-y-1" data-pidx="0">
+                  <p class="text-[11px] uppercase tracking-wider text-ash">Investimento</p>
+                  <p class="font-serif text-xl text-gold font-semibold" data-bind="p1Price">A partir de R$ 1.500,00</p>
+                </div>
+                <button type="button" class="btn-reveal-one mt-3 text-[11px] text-gold hover:underline">
+                  Revelar investimento
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formato 2 -->
+          <div class="plan-card panel-dark rounded-2xl p-6 cursor-pointer transition-all hover:border-gold/40">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Formato 02</span>
+                <h3 class="font-serif text-2xl text-ivory mt-1 leading-snug">Para quem quer escalar</h3>
+                <p class="text-[11px] text-ash mt-2">Clique para ver a mudança ofertada</p>
+              </div>
+              <svg class="format-chevron w-5 h-5 text-gold shrink-0 mt-1 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </div>
+
+            <div class="format-details border-t border-gold/25 pt-4 space-y-4">
+              <ul class="space-y-2.5 text-xs sm:text-sm text-ivory/90 leading-relaxed">
+                <li class="flex items-start gap-2.5"><span class="text-gold">•</span><span>Auditoria e análise de ferramentas (Google Meu Negócio, site e perfil do Instagram)</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-gold">•</span><span>Tráfego Pago</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-gold">•</span><span>Implementação Agentes Mantis Pro</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-gold">•</span><span>CRM automatizado com agendamento automático dos leads que passaram pela triagem</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-gold">•</span><span>Acompanhamento semanal</span></li>
+              </ul>
+
+              <div class="pt-4 border-t border-gold/25">
+                <div class="price-box price-masked space-y-1" data-pidx="1">
+                  <p class="text-[11px] uppercase tracking-wider text-gold">Investimento</p>
+                  <p class="font-serif text-xl text-ivory font-semibold" data-bind="p2Price">Valores a combinar</p>
+                </div>
+                <button type="button" class="btn-reveal-one mt-3 text-[11px] text-gold hover:underline">
+                  Revelar investimento
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formato 3 -->
+          <div class="plan-card panel-dark rounded-2xl p-6 cursor-pointer transition-all hover:border-gold/40">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">Formato 03</span>
+                <h3 class="font-serif text-2xl text-ivory mt-1 leading-snug">Ecossistema Mantis 360</h3>
+                <p class="text-[11px] text-ash mt-2">Clique para ver a mudança ofertada</p>
+              </div>
+              <svg class="format-chevron w-5 h-5 text-gold shrink-0 mt-1 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+              </svg>
+            </div>
+
+            <div class="format-details border-t border-hairline pt-4 space-y-4">
+              <ul class="space-y-2.5 text-xs sm:text-sm text-ivory/90 leading-relaxed">
+                <li class="flex items-start gap-2.5"><span class="text-gold">•</span><span>Tudo do 1 e tudo do 2</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-gold">•</span><span>Análise da estrutura do escritório, trabalho, metas e objetivos individuais de cada membro</span></li>
+              </ul>
+
+              <div class="pt-4 border-t border-hairline">
+                <div class="price-box price-masked space-y-1" data-pidx="2">
+                  <p class="text-[11px] uppercase tracking-wider text-ash">Investimento</p>
+                  <p class="font-serif text-xl text-gold font-semibold" data-bind="p3Price">Preço a combinar</p>
+                </div>
+                <button type="button" class="btn-reveal-one mt-3 text-[11px] text-gold hover:underline">
+                  Revelar investimento
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         SLIDE 10 — PRÓXIMO PASSO (SEM BOTÃO DE WHATSAPP)
+    ======================================================== -->
+    <section class="slide flex flex-col justify-between px-6 sm:px-12 py-10" data-title="Próximo Passo">
+      <div class="flex-1 flex items-center justify-center">
+        <div class="max-w-4xl w-full text-center space-y-8">
+          <div class="space-y-2.5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold">
+              DECISÃO ESTRATÉGICA
+            </p>
+            <h2 class="font-display text-3xl sm:text-5xl font-semibold text-ivory tracking-wide">
+              Vamos discutir o próximo passo!
+            </h2>
+          </div>
+
+          <div class="panel-gold rounded-3xl p-8 sm:p-12 shadow-gold-subtle max-w-3xl mx-auto">
+            <p class="font-serif text-2xl sm:text-3xl lg:text-4xl font-semibold text-gold leading-snug">
+              “O quanto é importante para você ter mais contratos fechados em 2027?”
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rodapé minimalista institucional -->
+      <div class="max-w-5xl w-full mx-auto pt-6 border-t border-hairline/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs tracking-[0.18em] uppercase text-ash">
+        <span>Agência Mantis <span class="text-gold mx-1.5">•</span> Mantis Legal</span>
+        <span class="text-ivory" data-bind="firmName">Escritório Parceiro</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       BARRA INFERIOR MINIMALISTA (INDICADORES 01 A 10)
+  ========================================================== -->
+  <footer class="fixed bottom-0 inset-x-0 z-30 h-16 px-4 sm:px-8 border-t border-hairline/70 bg-void/95 backdrop-blur-md flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <button id="btn-prev" type="button" class="px-3.5 py-2 rounded-full bg-graphite hover:bg-graphiteLight border border-hairline hover:border-gold/40 text-xs text-ash hover:text-ivory transition-colors disabled:opacity-30">
+        Anterior
+      </button>
+      <button id="btn-next" type="button" class="px-3.5 py-2 rounded-full bg-graphite hover:bg-graphiteLight border border-hairline hover:border-gold/40 text-xs text-ash hover:text-ivory transition-colors disabled:opacity-30">
+        Próximo
+      </button>
+    </div>
+
+    <!-- Indicadores clicáveis 01 a 10 + Nome do Slide Atual -->
+    <div class="flex items-center gap-3 overflow-x-auto">
+      <nav id="slide-dots" class="flex items-center gap-1"></nav>
+      <span class="hidden xl:inline-block h-3.5 w-px bg-hairline"></span>
+      <span id="current-slide-name" class="hidden xl:inline-block text-[11px] uppercase tracking-[0.18em] text-gold whitespace-nowrap">
+        Capa
+      </span>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-4 text-[11px] text-ash/70 shrink-0">
+      <span>← / → Navegar</span>
+      <span>F Tela Cheia</span>
+      <span>P Closer</span>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL PERGUNTA SURPRESA (SPIN SELLING — SLIDE 03)
+  ========================================================== -->
+  <div id="spin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="panel-gold rounded-3xl max-w-3xl w-full p-7 sm:p-10 relative shadow-gold-subtle space-y-6">
+      <button id="btn-close-spin" type="button" aria-label="Fechar" class="absolute top-5 right-5 p-2 rounded-full text-ash hover:text-ivory hover:bg-white/5 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">Condução Consultiva</p>
+        <h3 class="font-serif text-2xl sm:text-3xl text-ivory mt-1">Reflexão sobre o Cenário Simulado</h3>
+      </div>
+
+      <div class="space-y-4">
+        <div class="p-6 rounded-2xl bg-obsidian border border-gold/35">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">Pergunta 01</span>
+          <p class="font-serif text-xl sm:text-2xl text-ivory mt-2 leading-snug">
+            “Vocês acreditam que é possível chegar a esse resultado?”
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-obsidian border border-gold/35">
+          <span class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">Pergunta 02</span>
+          <p class="font-serif text-xl sm:text-2xl text-gold mt-2 leading-snug">
+            “Com o seu momento atual, você acredita que mais atendimentos te proporcionariam mais dinheiro no bolso?”
+          </p>
+        </div>
+      </div>
+
+      <div class="text-right pt-1">
+        <button id="btn-close-spin-bottom" type="button" class="px-6 py-2.5 rounded-full bg-gold hover:bg-gold-soft text-void text-xs font-semibold transition-colors">
+          Voltar ao Simulador
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PAINEL LATERAL MODO CLOSER (TECLA P)
+  ========================================================== -->
+  <div id="closer-backdrop" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm hidden"></div>
+  <aside id="closer-drawer" class="closer-drawer fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-graphite border-l border-gold/30 p-6 overflow-y-auto flex flex-col justify-between">
+    <div class="space-y-5">
+      <div class="flex items-center justify-between border-b border-hairline pb-4">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-gold font-semibold">Modo Closer</p>
+          <h3 class="font-serif text-2xl text-ivory">Personalização ao Vivo</h3>
+        </div>
+        <button id="btn-close-closer" type="button" class="p-2 rounded-full text-ash hover:text-ivory hover:bg-white/5">✕</button>
+      </div>
+
+      <div class="space-y-3.5 text-xs">
+        <div>
+          <label class="block text-ash mb-1">Nome do Escritório</label>
+          <input id="in-firm" type="text" value="Escritório Parceiro" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-ivory focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-ash mb-1">Nome do Advogado / Dr.</label>
+          <input id="in-lawyer" type="text" value="Dr. João" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-ivory focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-ash mb-1">Área de Atuação</label>
+          <input id="in-area" type="text" value="Direito Trabalhista" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-ivory focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-ash mb-1">CRM Atual</label>
+          <input id="in-crm" type="text" value="CRM" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-ivory focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-ash mb-1">Link Direto do CRM Kommo (Slide 04)</label>
+          <input id="in-kommo" type="url" value="https://www.kommo.com/br/" class="w-full px-3.5 py-2.5 rounded-xl bg-void border border-hairline text-sm text-ivory focus:outline-none focus:border-gold" />
+        </div>
+
+        <div class="pt-3 border-t border-hairline space-y-3">
+          <p class="text-[11px] uppercase tracking-widest text-gold font-semibold">Textos de Investimento (Slide 09)</p>
+          <div>
+            <label class="block text-ash mb-1">01. Para quem precisa organizar a casa</label>
+            <input id="in-p1" type="text" value="A partir de R$ 1.500,00" class="w-full px-3.5 py-2 rounded-lg bg-void border border-hairline text-ivory focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-ash mb-1">02. Para quem quer escalar</label>
+            <input id="in-p2" type="text" value="Valores a combinar" class="w-full px-3.5 py-2 rounded-lg bg-void border border-hairline text-ivory focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-ash mb-1">03. Ecossistema Mantis 360</label>
+            <input id="in-p3" type="text" value="Preço a combinar" class="w-full px-3.5 py-2 rounded-lg bg-void border border-hairline text-ivory focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-5 mt-5 border-t border-hairline">
+      <button id="btn-apply-closer" type="button" class="w-full py-3 rounded-full bg-gold hover:bg-gold-soft text-void font-semibold text-sm transition-colors">
+        Voltar à Apresentação
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       JAVASCRIPT — LÓGICA INTERATIVA DOS 10 SLIDES
+  ========================================================== -->
+  <script>
+    const state = {
+      current: 0,
+      firmName: 'Escritório Parceiro',
+      lawyerName: 'Dr. João',
+      practiceArea: 'Direito Trabalhista',
+      crmName: 'CRM',
+      kommoUrl: 'https://www.kommo.com/br/',
+      p1Price: 'A partir de R$ 1.500,00',
+      p2Price: 'Valores a combinar',
+      p3Price: 'Preço a combinar',
+      methodStep: 0,
+      syncStep: 0,
+      syncTimer: null,
+      allPricesVisible: false
+    };
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    const progressBar = document.getElementById('progress-bar');
+    const slideDots = document.getElementById('slide-dots');
+    const currentSlideName = document.getElementById('current-slide-name');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    // 1. Indicadores clicáveis 01 a 10
+    slides.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = String(idx + 1).padStart(2, '0');
+      btn.title = s.dataset.title || `Slide ${idx + 1}`;
+      btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-mono transition-all';
+      btn.addEventListener('click', () => goToSlide(idx));
+      slideDots.appendChild(btn);
+    });
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= totalSlides) return;
+      slides.forEach((s, i) => {
+        s.classList.remove('active', 'exit-left');
+        if (i === idx) s.classList.add('active');
+        else if (i < idx) s.classList.add('exit-left');
+      });
+      state.current = idx;
+      progressBar.style.width = `${((idx + 1) / totalSlides) * 100}%`;
+      currentSlideName.textContent = slides[idx].dataset.title || '';
+      btnPrev.disabled = idx === 0;
+      btnNext.disabled = idx === totalSlides - 1;
+
+      Array.from(slideDots.children).forEach((dot, i) => {
+        dot.className = i === idx
+          ? 'px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-gold text-void transition-all'
+          : 'px-2.5 py-1 rounded-full text-[11px] font-mono text-ash hover:text-ivory hover:bg-graphite transition-all';
+      });
+    }
+
+    btnPrev.addEventListener('click', () => goToSlide(state.current - 1));
+    btnNext.addEventListener('click', () => goToSlide(state.current + 1));
+    document.getElementById('btn-start').addEventListener('click', () => goToSlide(1));
+
+    // Atalhos de Teclado
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') goToSlide(state.current + 1);
+      if (e.key === 'ArrowLeft') goToSlide(state.current - 1);
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      if (e.key.toLowerCase() === 'p') toggleCloser();
+      if (e.key === 'Escape') {
+        closeCloser();
+        closeSpinModal();
+      }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+    document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
+
+    // 2. Modo Closer (Drawer + Live Binding)
+    const closerDrawer = document.getElementById('closer-drawer');
+    const closerBackdrop = document.getElementById('closer-backdrop');
+
+    function openCloser() {
+      closerDrawer.classList.add('open');
+      closerBackdrop.classList.remove('hidden');
+    }
+    function closeCloser() {
+      closerDrawer.classList.remove('open');
+      closerBackdrop.classList.add('hidden');
+    }
+    function toggleCloser() {
+      if (closerDrawer.classList.contains('open')) closeCloser();
+      else openCloser();
+    }
+
+    document.getElementById('btn-open-closer').addEventListener('click', openCloser);
+    document.getElementById('btn-close-closer').addEventListener('click', closeCloser);
+    document.getElementById('btn-apply-closer').addEventListener('click', closeCloser);
+    closerBackdrop.addEventListener('click', closeCloser);
+
+    document.getElementById('btn-edit-kommo-inline').addEventListener('click', () => {
+      openCloser();
+      setTimeout(() => document.getElementById('in-kommo').focus(), 200);
+    });
+
+    function syncBindings() {
+      ['firmName', 'lawyerName', 'practiceArea', 'crmName', 'p1Price', 'p2Price', 'p3Price'].forEach((k) => {
+        document.querySelectorAll(`[data-bind="${k}"]`).forEach((el) => {
+          el.textContent = state[k];
+        });
+      });
+
+      const kommoLink = document.getElementById('btn-open-kommo');
+      const kommoPreview = document.getElementById('kommo-url-preview');
+      const safeUrl = state.kommoUrl && /^https?:\/\//i.test(state.kommoUrl)
+        ? state.kommoUrl
+        : 'https://www.kommo.com/br/';
+      kommoLink.href = safeUrl;
+      kommoPreview.textContent = safeUrl;
+
+      if (state.syncStep > 0) renderSyncState();
+    }
+
+    [
+      ['in-firm', 'firmName'],
+      ['in-lawyer', 'lawyerName'],
+      ['in-area', 'practiceArea'],
+      ['in-crm', 'crmName'],
+      ['in-kommo', 'kommoUrl'],
+      ['in-p1', 'p1Price'],
+      ['in-p2', 'p2Price'],
+      ['in-p3', 'p3Price']
+    ].forEach(([id, key]) => {
+      document.getElementById(id).addEventListener('input', (e) => {
+        state[key] = e.target.value.trim() || state[key];
+        syncBindings();
+      });
+    });
+
+    // 3. Slide 02 — Pergunta Estratégica
+    const btnQ2 = document.getElementById('btn-reveal-q2');
+    const boxQ2 = document.getElementById('box-q2');
+    btnQ2.addEventListener('click', () => {
+      const shown = boxQ2.classList.toggle('shown');
+      btnQ2.querySelector('span').textContent = shown ? 'Ocultar Pergunta Estratégica' : 'Abrir Pergunta Estratégica';
+    });
+
+    // 4. Slide 03 — Simulador de Escala + Modal SPIN
+    const sLeads = document.getElementById('s-leads');
+    const sConv = document.getElementById('s-conv');
+    const sTicket = document.getElementById('s-ticket');
+
+    function brl(n) {
+      return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    }
+
+    function updateSim() {
+      const leads = Number(sLeads.value);
+      const conv = Number(sConv.value);
+      const ticket = Number(sTicket.value);
+
+      const contracts = Math.round(leads * (conv / 100));
+      const monthly = contracts * ticket;
+      const annual = monthly * 12;
+
+      document.getElementById('v-leads').textContent = `${leads} leads`;
+      document.getElementById('v-conv').textContent = `${conv}%`;
+      document.getElementById('v-ticket').textContent = brl(ticket);
+
+      document.getElementById('r-contracts').textContent = `${contracts} contratos`;
+      document.getElementById('r-monthly').textContent = brl(monthly);
+      document.getElementById('r-annual').textContent = brl(annual);
+    }
+    [sLeads, sConv, sTicket].forEach((el) => el.addEventListener('input', updateSim));
+    updateSim();
+
+    const spinModal = document.getElementById('spin-modal');
+    function openSpinModal() {
+      spinModal.classList.remove('hidden');
+      spinModal.classList.add('flex');
+    }
+    function closeSpinModal() {
+      spinModal.classList.add('hidden');
+      spinModal.classList.remove('flex');
+    }
+    document.getElementById('btn-open-spin').addEventListener('click', openSpinModal);
+    document.getElementById('btn-close-spin').addEventListener('click', closeSpinModal);
+    document.getElementById('btn-close-spin-bottom').addEventListener('click', closeSpinModal);
+    spinModal.addEventListener('click', (e) => { if (e.target === spinModal) closeSpinModal(); });
+
+    // 5. Slide 05 — Perguntas Diagnósticas (Marca como explorado) + Arquitetura Mantis
+    document.querySelectorAll('.gargalo-q').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isMarked = btn.classList.toggle('marked');
+        const badge = btn.querySelector('.q-badge');
+        if (isMarked) {
+          btn.classList.remove('panel-dark');
+          btn.classList.add('panel-gold', 'shadow-gold-subtle');
+          badge.classList.remove('hidden');
+        } else {
+          btn.classList.remove('panel-gold', 'shadow-gold-subtle');
+          btn.classList.add('panel-dark');
+          badge.classList.add('hidden');
+        }
+      });
+    });
+
+    const btnToggleArch = document.getElementById('btn-toggle-arch');
+    const archBox = document.getElementById('arch-box');
+    const archChevron = document.getElementById('arch-chevron');
+    btnToggleArch.addEventListener('click', () => {
+      const shown = archBox.classList.toggle('shown');
+      archChevron.style.transform = shown ? 'rotate(180deg)' : 'rotate(0deg)';
+    });
+
+    // 6. Slide 06 — Trilha Fluida da Metodologia (9 Etapas)
+    const methodSteps = [
+      'Auditoria para identificar o gargalo e coletar informações (reunião de alinhamento)',
+      'Implementação da estratégia',
+      'Canais de aquisição de leads',
+      'Implementação do Agente Mantis',
+      'Configuração do CRM',
+      'Acompanhamento e testes diários durante 7 dias',
+      'Reuniões de alinhamento de estratégia',
+      'Implementações rotineiras e melhorias',
+      'Criação de um novo funil'
+    ];
+    const methodShort = [
+      'Auditoria',
+      'Estratégia',
+      'Canais',
+      'Agente IA',
+      'CRM',
+      'Testes 7d',
+      'Alinhamento',
+      'Melhorias',
+      'Novo Funil'
+    ];
+
+    const methodNodes = document.getElementById('method-nodes');
+    const methodTrackFill = document.getElementById('method-track-fill');
+    const methodFocusNum = document.getElementById('method-focus-num');
+    const methodFocusTitle = document.getElementById('method-focus-title');
+
+    function renderMethodTrack() {
+      methodNodes.innerHTML = '';
+      methodSteps.forEach((_, idx) => {
+        const isCurrent = idx === state.methodStep;
+        const isPassed = idx <= state.methodStep;
+        const offsetClass = idx % 2 === 1 ? 'translate-y-2' : '-translate-y-1';
+
+        const node = document.createElement('button');
+        node.type = 'button';
+        node.className = `flex flex-col items-center text-center group transition-transform duration-300 ${offsetClass}`;
+        node.innerHTML = `
+          <span class="w-10 h-10 rounded-full flex items-center justify-center font-display text-xs font-semibold transition-all duration-300 ${
+            isCurrent
+              ? 'bg-gold text-void shadow-gold-focus scale-110'
+              : isPassed
+                ? 'bg-graphite border border-gold text-gold'
+                : 'bg-graphite border border-hairline text-ash group-hover:border-gold/50'
+          }">${String(idx + 1).padStart(2, '0')}</span>
+          <span class="mt-2.5 text-[11px] font-medium transition-colors ${
+            isCurrent ? 'text-gold' : isPassed ? 'text-ivory/80' : 'text-ash'
+          }">${methodShort[idx]}</span>
+        `;
+        node.addEventListener('click', () => {
+          state.methodStep = idx;
+          renderMethodTrack();
+        });
+        methodNodes.appendChild(node);
+      });
+
+      const pct = (state.methodStep / (methodSteps.length - 1)) * 100;
+      methodTrackFill.style.width = `calc(${pct}% - ${pct === 0 ? 0 : 4}rem)`;
+      methodFocusNum.textContent = `ETAPA ${String(state.methodStep + 1).padStart(2, '0')} DE 09`;
+      methodFocusTitle.textContent = methodSteps[state.methodStep];
+    }
+
+    document.getElementById('m-next').addEventListener('click', () => {
+      state.methodStep = (state.methodStep + 1) % methodSteps.length;
+      renderMethodTrack();
+    });
+    document.getElementById('m-prev').addEventListener('click', () => {
+      state.methodStep = (state.methodStep - 1 + methodSteps.length) % methodSteps.length;
+      renderMethodTrack();
+    });
+    renderMethodTrack();
+
+    // 7. Slide 07 — Operação em Sincronia (5 Passos)
+    const syncWaFeed = document.getElementById('sync-wa-feed');
+    const syncCounter = document.getElementById('sync-counter');
+    const agendaStatusBadge = document.getElementById('agenda-status-badge');
+    const slot1400 = document.getElementById('slot-1400');
+    const slot1400Title = document.getElementById('slot-1400-title');
+    const slot1400Sub = document.getElementById('slot-1400-sub');
+    const slot1630 = document.getElementById('slot-1630');
+    const slot1630Title = document.getElementById('slot-1630-title');
+    const slot1630Sub = document.getElementById('slot-1630-sub');
+
+    function getSyncMessages() {
+      return [
+        [
+          { from: 'lead', html: 'Olá, vi o conteúdo de vocês e gostaria de atendimento.' },
+          { from: 'ia', html: 'Olá, Roberto. Seja bem-vindo ao atendimento do escritório. Para organizar sua entrevista inicial, pode me enviar um áudio sobre o ocorrido na empresa?' }
+        ],
+        [
+          { from: 'lead', html: '<div class="flex items-center gap-2 mb-1.5"><span class="w-5 h-5 rounded-full bg-gold/20 text-gold flex items-center justify-center text-[9px]">▶</span><div class="flex-1 flex items-center gap-1 h-3.5"><span class="w-1 h-2 bg-gold rounded-full"></span><span class="w-1 h-3.5 bg-gold rounded-full"></span><span class="w-1 h-2.5 bg-gold rounded-full"></span><span class="w-1 h-3.5 bg-gold rounded-full"></span><span class="w-1 h-2 bg-gold/60 rounded-full"></span><span class="w-1 h-2.5 bg-white/25 rounded-full"></span></div><span class="font-mono text-[10px] text-ash">0:24</span></div><div class="p-2 rounded-lg bg-void border border-gold/25 text-[11px] text-ash"><strong class="text-gold block text-[10px] uppercase">Transcrição Automática:</strong>“Trabalhei 3 anos na empresa, fui desligado ontem e não recebi horas extras nem os depósitos do FGTS.”</div>' }
+        ],
+        [
+          { from: 'ia', html: 'Obrigado pelo relato, Roberto. Já registrei os pontos informados para avaliação jurídica. Pode me enviar uma foto da sua CTPS (Carteira de Trabalho)?' },
+          { from: 'lead', html: '<div class="flex items-center gap-2 bg-void px-2.5 py-1.5 rounded-lg border border-hairline"><svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg><div><p class="text-ivory font-medium text-[11px]">Foto_CTPS_Roberto.jpg</p><p class="text-[10px] text-ash">Documento enviado</p></div></div>' }
+        ],
+        [
+          { from: 'ia', html: `Documento arquivado com sucesso. Abri a agenda do <strong>${state.lawyerName}</strong> e liberei 2 horários hoje: <strong>14:00</strong> ou <strong>16:30</strong>. Qual funciona melhor?` }
+        ],
+        [
+          { from: 'lead', html: 'Pode confirmar hoje às 14:00.' },
+          { from: 'ia', html: `Reunião confirmada para hoje às 14:00 com o <strong>${state.lawyerName}</strong>. Você receberá lembretes automáticos antes do horário. Até breve.` }
+        ]
+      ];
+    }
+
+    function renderSyncState() {
+      syncCounter.textContent = state.syncStep;
+
+      if (state.syncStep === 0) {
+        syncWaFeed.innerHTML = '<div class="h-full flex items-center justify-center text-center text-ash text-xs px-6">Clique em "Próximo Passo" ou "Reproduzir Automático" para visualizar a sincronia entre WhatsApp, Agenda e CRM.</div>';
+      } else {
+        const allSteps = getSyncMessages();
+        syncWaFeed.innerHTML = '';
+        for (let s = 0; s < state.syncStep; s++) {
+          allSteps[s].forEach((m) => {
+            const row = document.createElement('div');
+            row.className = `flex fade-slide ${m.from === 'ia' ? 'justify-end' : 'justify-start'}`;
+            const bubbleClass = m.from === 'ia'
+              ? 'max-w-[88%] bg-graphiteLight border border-gold/30 text-ivory px-3 py-2 rounded-2xl rounded-tr-sm'
+              : 'max-w-[85%] bg-graphite border border-hairline text-ivory px-3 py-2 rounded-2xl rounded-tl-sm';
+            row.innerHTML = `<div class="${bubbleClass}">${m.html}</div>`;
+            syncWaFeed.appendChild(row);
+          });
+        }
+        syncWaFeed.scrollTop = syncWaFeed.scrollHeight;
+      }
+
+      // Agenda
+      slot1400.className = 'p-2.5 rounded-xl bg-obsidian border border-dashed border-hairline transition-all duration-300';
+      slot1400Title.className = 'font-medium text-ash mt-0.5';
+      slot1400Title.textContent = 'Horário Livre';
+      slot1400Sub.className = 'text-[10px] text-ash/70';
+      slot1400Sub.textContent = 'Disponível';
+
+      slot1630.className = 'p-2.5 rounded-xl bg-obsidian border border-dashed border-hairline transition-all duration-300';
+      slot1630Title.className = 'font-medium text-ash mt-0.5';
+      slot1630Title.textContent = 'Horário Livre';
+      slot1630Sub.className = 'text-[10px] text-ash/70';
+      slot1630Sub.textContent = 'Disponível';
+
+      if (state.syncStep < 4) {
+        agendaStatusBadge.textContent = 'Aguardando consulta';
+        agendaStatusBadge.className = 'text-[10px] px-2.5 py-0.5 rounded-full bg-white/5 text-ash';
+      } else if (state.syncStep === 4) {
+        agendaStatusBadge.textContent = '2 horários liberados';
+        agendaStatusBadge.className = 'text-[10px] px-2.5 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/35';
+
+        slot1400.className = 'p-2.5 rounded-xl bg-gold/10 border border-gold/50 transition-all duration-300';
+        slot1400Title.className = 'font-semibold text-gold mt-0.5';
+        slot1400Title.textContent = 'Opção 01 Liberada';
+        slot1400Sub.textContent = 'Ofertado ao lead';
+
+        slot1630.className = 'p-2.5 rounded-xl bg-gold/10 border border-gold/50 transition-all duration-300';
+        slot1630Title.className = 'font-semibold text-gold mt-0.5';
+        slot1630Title.textContent = 'Opção 02 Liberada';
+        slot1630Sub.textContent = 'Ofertado ao lead';
+      } else if (state.syncStep === 5) {
+        agendaStatusBadge.textContent = 'Reunião Confirmada';
+        agendaStatusBadge.className = 'text-[10px] px-2.5 py-0.5 rounded-full bg-gold text-void font-semibold';
+
+        slot1400.className = 'p-2.5 rounded-xl panel-gold shadow-gold-subtle transition-all duration-300';
+        slot1400Title.className = 'font-semibold text-ivory mt-0.5';
+        slot1400Title.textContent = 'Reunião com Roberto';
+        slot1400Sub.className = 'text-[10px] text-gold font-medium';
+        slot1400Sub.textContent = 'Confirmado • CTPS arquivada';
+      }
+
+      // CRM Kanban
+      for (let c = 0; c < 4; c++) {
+        document.getElementById(`crm-col-${c}`).innerHTML = '';
+      }
+      if (state.syncStep >= 1) {
+        const colMap = { 1: 0, 2: 1, 3: 2, 4: 2, 5: 3 };
+        const tagMap = {
+          1: 'Novo Lead',
+          2: 'Áudio Transcrito',
+          3: 'CTPS Validada',
+          4: 'Consultando Agenda',
+          5: 'Confirmado 14h'
+        };
+        const card = document.createElement('div');
+        card.className = 'fade-slide p-2 rounded-lg panel-gold text-[11px] space-y-1';
+        card.innerHTML = `
+          <p class="font-semibold text-ivory">Roberto S.</p>
+          <span class="inline-block px-2 py-0.5 rounded-full bg-gold/15 text-gold text-[10px] font-medium">${tagMap[state.syncStep]}</span>
+        `;
+        document.getElementById(`crm-col-${colMap[state.syncStep]}`).appendChild(card);
+      }
+    }
+
+    document.getElementById('sync-next').addEventListener('click', () => {
+      clearInterval(state.syncTimer);
+      if (state.syncStep < 5) {
+        state.syncStep++;
+        renderSyncState();
+      }
+    });
+    document.getElementById('sync-reset').addEventListener('click', () => {
+      clearInterval(state.syncTimer);
+      state.syncStep = 0;
+      renderSyncState();
+    });
+    document.getElementById('sync-auto').addEventListener('click', () => {
+      clearInterval(state.syncTimer);
+      state.syncStep = 1;
+      renderSyncState();
+      state.syncTimer = setInterval(() => {
+        if (state.syncStep >= 5) clearInterval(state.syncTimer);
+        else {
+          state.syncStep++;
+          renderSyncState();
+        }
+      }, 1500);
+    });
+
+    // 8. Slide 09 — Formatos Expansíveis e Revelação Controlada de Investimentos
+    const btnRevealAll = document.getElementById('btn-reveal-all');
+    const priceBoxes = document.querySelectorAll('.price-box');
+
+    btnRevealAll.addEventListener('click', () => {
+      state.allPricesVisible = !state.allPricesVisible;
+      priceBoxes.forEach((b) => {
+        b.classList.toggle('price-masked', !state.allPricesVisible);
+        b.classList.toggle('price-visible', state.allPricesVisible);
+      });
+      btnRevealAll.textContent = state.allPricesVisible ? 'Ocultar Investimentos' : 'Revelar Investimentos';
+    });
+
+    document.querySelectorAll('.btn-reveal-one').forEach((btn, idx) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const box = document.querySelector(`[data-pidx="${idx}"]`);
+        const isMasked = box.classList.contains('price-masked');
+        box.classList.toggle('price-masked', !isMasked);
+        box.classList.toggle('price-visible', isMasked);
+        btn.textContent = isMasked ? 'Ocultar investimento' : 'Revelar investimento';
+      });
+    });
+
+    document.querySelectorAll('.plan-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const isExpanded = card.classList.toggle('expanded');
+        if (isExpanded) {
+          card.classList.remove('panel-dark');
+          card.classList.add('panel-gold', 'shadow-gold-subtle');
+        } else {
+          card.classList.remove('panel-gold', 'shadow-gold-subtle');
+          card.classList.add('panel-dark');
+        }
+      });
+    });
+
+    // Inicialização
+    syncBindings();
+    goToSlide(0);
+  </script>
+</body>
+</html>
